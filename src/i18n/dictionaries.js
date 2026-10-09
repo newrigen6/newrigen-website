@@ -120,6 +120,8 @@ export const DICT = {
     'consent.note': 'En cliquant sur « Accepter », vous consentez au traitement de vos données tel que décrit ci-dessus.',
     'consent.accepter': 'Accepter',
     'consent.refuser': 'Refuser',
+    'consent.bandeau': 'Nous utilisons un pixel publicitaire (Meta) pour mesurer nos annonces. Il ne démarre qu’avec votre accord.',
+    'consent.enSavoirPlus': 'En savoir plus',
 
     'tarifs.eyebrow': 'Tarifs',
     'tarifs.titre': 'Le prix est écrit.\nIl ne bougera pas.',
@@ -416,6 +418,8 @@ export const DICT = {
     'consent.note': 'Mit einem Klick auf «Akzeptieren» stimmen Sie der oben beschriebenen Bearbeitung Ihrer Daten zu.',
     'consent.accepter': 'Akzeptieren',
     'consent.refuser': 'Ablehnen',
+    'consent.bandeau': 'Wir verwenden ein Werbe-Pixel (Meta), um unsere Anzeigen zu messen. Es startet nur mit Ihrer Zustimmung.',
+    'consent.enSavoirPlus': 'Mehr erfahren',
 
     'tarifs.eyebrow': 'Preise',
     'tarifs.titre': 'Einfach und transparent',
@@ -709,6 +713,8 @@ export const DICT = {
     'consent.note': 'By clicking “Accept”, you consent to your data being processed as described above.',
     'consent.accepter': 'Accept',
     'consent.refuser': 'Decline',
+    'consent.bandeau': 'We use an advertising pixel (Meta) to measure our ads. It only starts with your consent.',
+    'consent.enSavoirPlus': 'Learn more',
 
     'tarifs.eyebrow': 'Pricing',
     'tarifs.titre': 'Simple and transparent',
@@ -1002,6 +1008,8 @@ export const DICT = {
     'consent.note': 'Ao clicar em «Aceitar», consente o tratamento dos seus dados conforme descrito acima.',
     'consent.accepter': 'Aceitar',
     'consent.refuser': 'Recusar',
+    'consent.bandeau': 'Utilizamos um pixel publicitário (Meta) para medir os nossos anúncios. Só é ativado com o seu acordo.',
+    'consent.enSavoirPlus': 'Saber mais',
 
     'tarifs.eyebrow': 'Preços',
     'tarifs.titre': 'Simples e transparente',
@@ -1295,6 +1303,8 @@ export const DICT = {
     'consent.note': 'Cliccando su «Accetto», acconsentite al trattamento dei vostri dati come descritto sopra.',
     'consent.accepter': 'Accetto',
     'consent.refuser': 'Rifiuto',
+    'consent.bandeau': 'Utilizziamo un pixel pubblicitario (Meta) per misurare i nostri annunci. Si attiva solo con il vostro consenso.',
+    'consent.enSavoirPlus': 'Per saperne di più',
 
     'tarifs.eyebrow': 'Prezzi',
     'tarifs.titre': 'Semplice e trasparente',

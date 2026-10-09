@@ -11,6 +11,9 @@ import { montant } from './lib/montant'
 import CineLayout from './cine/CineLayout'
 import CineAccueil from './cine/Accueil'
 import CineAccueilSites from './cine/AccueilSites'
+import { MetiersIndex, MetierPage } from './seo/PagesMetiers'
+import { OutilsIndex, OutilPage } from './seo/PagesOutils'
+import { BlogIndex, ArticlePage } from './seo/PagesBlog'
 
 const TEAL_PACKS = '#4DD9D9'
 
@@ -619,11 +622,16 @@ function Home() {
   )
 }
 
-export default function App() {
+/**
+ * Les routes du site, sans le routeur.
+ *
+ * Le navigateur les enveloppe d'un BrowserRouter ; le prerendu, au moment du
+ * build, d'un StaticRouter, pour ecrire chaque page en HTML complet. Sans cela
+ * Google recevait un fichier vide et devait executer tout le site pour en lire
+ * une phrase.
+ */
+export function AppRoutes() {
   return (
-    <BrowserRouter>
-      {/* Dans le routeur : la fenetre d'accord suit la page courante (les pages
-          legales s'ouvrent sans elle, voir ConsentGate). */}
       <ConsentGate>
         <Routes>
           {/* Refonte cinematique. Le tunnel /tarifs et /merci reste intact :
@@ -635,6 +643,15 @@ export default function App() {
                 qui il s'adresse. */}
             <Route path="/" element={<CineAccueilSites />} />
             <Route path="/logiciel" element={<CineAccueil />} />
+
+            {/* Les pages qui font exister le site dans Google : une par metier,
+                des outils gratuits, et le blog. Voir src/seo/registre.js. */}
+            <Route path="/logiciel/metiers" element={<MetiersIndex />} />
+            <Route path="/logiciel/:metier" element={<MetierPage />} />
+            <Route path="/outils" element={<OutilsIndex />} />
+            <Route path="/outils/:outil" element={<OutilPage />} />
+            <Route path="/blog" element={<BlogIndex />} />
+            <Route path="/blog/:article" element={<ArticlePage />} />
           </Route>
 
           {/* L'ancienne adresse de l'offre, indexee depuis le 17.09 : elle
@@ -651,6 +668,13 @@ export default function App() {
           <Route path="/cgv" element={<CGV />} />
         </Routes>
       </ConsentGate>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   )
 }

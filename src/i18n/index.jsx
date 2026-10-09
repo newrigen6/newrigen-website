@@ -18,6 +18,9 @@ const CLE_STOCKAGE = 'newrigen-langue'
 // navigateur > français. Le paramètre d'URL permet de partager un lien dans une
 // langue précise (utile pour un client alémanique).
 function langueInitiale() {
+  // Au prerendu il n'y a ni navigateur ni visiteur : la page s'ecrit dans la
+  // langue par defaut, celle que Google lit en premier.
+  if (typeof window === 'undefined') return LANGUE_DEFAUT
   try {
     const memorisee = localStorage.getItem(CLE_STOCKAGE)
     if (CODES.includes(memorisee)) return memorisee

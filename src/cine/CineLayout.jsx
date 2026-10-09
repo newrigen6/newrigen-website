@@ -213,7 +213,7 @@ export default function CineLayout() {
       </main>
 
       <footer className="border-t border-[var(--filet)] mt-24">
-        <div className="cine-conteneur py-12 grid gap-8 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="cine-conteneur py-12 grid gap-8 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <p className="flex items-center gap-2.5 font-extrabold tracking-tight text-white">
               <span
@@ -236,6 +236,16 @@ export default function CineLayout() {
               <p key={numero}><a className="cine-lien-pied" href={href}>{numero}</a></p>
             ))}
           </div>
+
+          {/* Les liens vers les pages de contenu. Sans lien depuis le reste du
+              site, une page n'est trouvee que par le plan du site — et Google
+              juge moins importante une page que le site lui-meme ne cite pas. */}
+          <nav aria-label="Ressources" className="text-sm">
+            <p className="cine-oeil mb-3">Ressources</p>
+            <p><Link className="cine-lien-pied" to="/logiciel/metiers">Logiciel par métier</Link></p>
+            <p><Link className="cine-lien-pied" to="/outils">Outils gratuits</Link></p>
+            <p><Link className="cine-lien-pied" to="/blog">Blog</Link></p>
+          </nav>
 
           <nav aria-label="Informations légales" className="text-sm">
             <p className="cine-oeil mb-3">Informations</p>
