@@ -112,7 +112,7 @@ export function MetierPage() {
         <Faq questions={m.faq} />
       </Bloc>
 
-      <AppelEssai titre={`Essayez Newrigen pour votre entreprise de ${m.nom.toLowerCase()}`} />
+      <AppelEssai titre={`Essayez Newrigen, fait pour les ${m.pluriel}`} />
 
       <Bloc titre="Les autres métiers" large>
         <ul className="flex flex-wrap gap-2">

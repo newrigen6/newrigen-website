@@ -32,7 +32,7 @@ export const METIERS = [
       ['Dépannage — déplacement et main-d’œuvre', 'h'],
     ],
     douleurs: [
-      { titre: 'Les heures de régie s’évaporent', texte: 'Une fuite réparée en urgence, noté sur un bout de papier dans la camionnette. Trois semaines plus tard, plus personne ne sait combien de temps y a été passé.' },
+      { titre: 'Les heures de régie s’évaporent', texte: 'Une fuite réparée en urgence, notée sur un bout de papier dans la camionnette. Trois semaines plus tard, plus personne ne sait combien de temps y a été passé.' },
       { titre: 'Le devis d’une salle de bain prend une soirée', texte: 'Trente postes, des prix fournisseurs qui changent, et chaque devis recommencé à partir du précédent dans un tableur.' },
       { titre: 'Les factures fournisseurs ne reviennent jamais au chantier', texte: 'Le matériel est acheté, payé, classé. Mais personne ne sait plus s’il a été refacturé au client.' },
     ],
