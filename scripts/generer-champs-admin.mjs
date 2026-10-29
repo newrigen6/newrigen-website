@@ -25,6 +25,8 @@ const NOMS = {
   connexion: 'Lien « connexion »', essai: 'Bouton « essai »', baseline: 'Phrase sous le logo',
   contact: 'Titre « nous joindre »', mentions: 'Lien mentions légales', confidentialite: 'Lien confidentialité',
   cgv: 'Lien CGV', ctaAppeler: 'Bouton « appeler »', ctaEcrire: 'Bouton « écrire »',
+  ctaContact: 'Au-dessus des numéros (« Contactez-nous »)', heroExemple: 'Légende sous le site d’exemple du haut',
+  exemplesOeil: 'Nos modèles — surtitre', exemplesTitre: 'Nos modèles — titre', exemplesTexte: 'Nos modèles — texte',
   faitOeil: '« Ce qu’on fait » — surtitre', faitTitre: '« Ce qu’on fait » — titre',
   etapesOeil: 'Étapes — surtitre', etapesTitre: 'Étapes — titre',
   preuveOeil: 'Preuve — surtitre', preuveTitre: 'Preuve — titre', preuveTexte: 'Preuve — texte',
@@ -38,7 +40,7 @@ const NOMS = {
   prixTexte: 'Prix — texte', devis: 'Bouton « demander un devis »',
 }
 const LISTES = { preuves: 'Preuve', points: 'Point', etapes: 'Étape', liste: 'Fonction', packs: 'Pack',
-  problemePoints: 'Situation', metiers: 'Métier' }
+  problemePoints: 'Situation', metiers: 'Métier', exemples: 'Modèle' }
 const TECHNIQUES = new Set(['cle', 'miseEnAvant'])
 
 const champs = []

@@ -42,6 +42,8 @@ export const FR = {
     // de travailler ont chacun leur section plus bas — les répéter ici noyait
     // le seul geste qu'on attend du visiteur : appeler.
     ctaContact: 'Contactez-nous',
+    // Sous la capture du haut de page : ce qu'on voit est un modèle, pas un client.
+    heroExemple: 'Exemple : un modèle Newrigen Web pour un restaurant',
 
     // Trois situations, pas des statistiques : on ne cite aucun chiffre qu'on
     // ne pourrait pas prouver.
@@ -67,6 +69,17 @@ export const FR = {
     pourQuiTitre: 'Tous les commerces',
     pourQuiIntro: 'Si vos clients vous cherchent sur leur téléphone, vous avez besoin d’un site. Le métier ne change rien à cela.',
     metiers: ['Coiffure et esthétique', 'Restaurant et café', 'Onglerie et institut', 'Garage et carrosserie', 'Artisans du bâtiment', 'Santé et thérapies', 'Commerce de proximité', 'Indépendants et services'],
+
+    // De vraies captures de nos modèles, présentées comme des modèles : on n'a
+    // pas encore de réalisations à montrer et on n'en invente pas.
+    exemplesOeil: 'Nos modèles',
+    exemplesTitre: 'Un site qui ressemble\nà votre commerce',
+    exemplesTexte: 'Chaque site part d’un modèle pensé pour un métier, puis prend vos couleurs, vos photos et vos mots. En voici trois, tels qu’ils sortent de chez nous.',
+    exemples: [
+      { titre: 'Restaurant', texte: 'La carte de saison, que vous changez vous-même en une minute.' },
+      { titre: 'Onglerie', texte: 'Les prestations, le nuancier et la prise de rendez-vous.' },
+      { titre: 'Garage', texte: 'Les services, l’appel en un geste et la demande de devis.' },
+    ],
 
     etapesOeil: 'Comment ça se passe',
     etapesTitre: 'De la première discussion\nà la mise en ligne',

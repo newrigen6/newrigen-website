@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 import { useSiteContent } from '../content/SiteContent'
 import { useContenu } from './useContenu'
 import { Acte, Oeil } from './composants/Acte'
-import { CadreNavigateur } from './composants/Vignettes'
+import { Photo, FenetreSite } from './composants/Photos'
 import { useTimelineMaitresse } from './useTimelineMaitresse'
 import { revelerBlocs, composerTitre, leverLeJour } from './animations'
 import { numerosDeContact } from './telephones'
@@ -35,9 +35,29 @@ function avecItaliques(texte) {
  * pas… puis ils vous appellent. Une même histoire à l'écran et en vidéo se
  * reconnaît ; deux histoires différentes se contredisent.
  *
- * Aucun portfolio, aucun témoignage : on n'en a pas et on n'en invente pas.
- * La preuve, c'est la page qu'on est en train de lire.
+ * Aucun témoignage, aucune « réalisation » inventée. Les images sont de deux
+ * sortes et on ne les confond jamais : des photos d'ambiance générées, qui
+ * illustrent les métiers sans prétendre montrer un client, et de vraies
+ * captures de nos modèles, présentées comme des modèles.
  */
+
+// Une photo par métier, retrouvée par le libellé : l'ordre et les intitulés se
+// modifient depuis l'admin, une correspondance par position se décalerait.
+const PHOTOS_METIERS = [
+  [/coiff/i, 'coiffure', 'Un salon de coiffure, un fauteuil vide face au miroir'],
+  [/restau|café/i, 'restaurant', 'Une assiette valaisanne et un verre de vin blanc sur une table en bois'],
+  [/ongl/i, 'onglerie', 'Des mains gantées posent un vernis rose'],
+  [/garage|carross/i, 'garage', 'Un atelier de garage, une voiture sur le pont élévateur'],
+  [/bâtiment|batiment/i, 'batiment', 'Des mains posent un grand carreau de céramique au sol'],
+  [/commerce|proximité/i, 'epicerie', 'Une épicerie de village, du pain et des caisses de pommes'],
+]
+
+// Les trois modèles montrés dans la section claire, dans l'ordre des textes.
+const MODELES = [
+  { nom: 'exemple-restaurant', adresse: 'votre-restaurant.ch', alt: 'Modèle Newrigen Web pour un restaurant : la carte de saison, avec les entrées et les plats' },
+  { nom: 'exemple-onglerie', adresse: 'votre-onglerie.ch', alt: 'Modèle Newrigen Web pour une onglerie : présentation du salon et bouton de prise de rendez-vous' },
+  { nom: 'exemple-garage', adresse: 'votre-garage.ch', alt: 'Modèle Newrigen Web pour un garage : services, appel et demande de devis' },
+]
 export default function AccueilSites() {
   const t = useContenu()
   const s = t.site
@@ -74,7 +94,23 @@ export default function AccueilSites() {
       {/* ── Héros ──────────────────────────────────────────────────────────
           Texte à gauche, cadre de navigateur à droite. Le téléphone d'abord :
           c'est sur un téléphone qu'on cherche un commerce, le soir. */}
-      <Acte id="accueil" premier>
+      <Acte
+        id="accueil"
+        premier
+        fond={
+          // Une rue du Valais à l'heure bleue, sous un voile : sombre là où se
+          // lit le titre, plus clair là où la rue respire. Le titre reste ce que
+          // le navigateur peint en premier : il arrive avec le document.
+          <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+            <Photo
+              nom="heros" largeurs={[960, 1440, 1920]} tailles="100vw" alt="" prioritaire
+              largeur={1920} hauteur={1086}
+              className="absolute inset-0 w-full h-full object-cover object-[68%_center]" />
+            <div className="absolute inset-0 bg-[rgb(5_7_10_/_0.55)] lg:bg-[linear-gradient(90deg,rgb(5_7_10_/_0.88)_0%,rgb(5_7_10_/_0.62)_36%,rgb(5_7_10_/_0.12)_70%,rgb(5_7_10_/_0)_100%)]" />
+            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(180deg,transparent,var(--nuit))]" />
+          </div>
+        }
+      >
         <div className="grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center">
           <div>
             <Oeil texte={s.oeil} />
@@ -101,14 +137,17 @@ export default function AccueilSites() {
             )}
           </div>
 
-          {/* Le cadre de navigateur etait masque sous 768 px : la page ne
-              montrait alors plus rien du tout sur un telephone — que du texte,
-              alors qu'on vend justement l'apparence d'un site. */}
+          {/* Un vrai modèle Newrigen Web, à la place de l'ancienne fausse carte
+              « votre-entreprise.ch » : on vend l'apparence d'un site, on la
+              montre. La légende dit que c'est un modèle, pas un client. */}
           <div className="relative mt-4 md:mt-0">
-            {/* Le halo deborde volontairement du cadre : hors ecran sur un telephone
-                il n'ajoute rien et provoque un defilement lateral. */}
             <div className="cine-halo -top-24 -right-10 hidden md:block" aria-hidden="true" />
-            <CadreNavigateur className="relative lg:rotate-[1.5deg]" />
+            <FenetreSite
+              nom="exemple-restaurant" adresse="votre-restaurant.ch" immediat
+              alt="Modèle Newrigen Web pour un restaurant : la carte de saison, avec les entrées et les plats"
+              tailles="(min-width: 1024px) 520px, 92vw"
+              className="relative lg:rotate-[1.5deg]" />
+            <p className="mt-4 text-sm text-[var(--gris-clair)]">{s.heroExemple}</p>
           </div>
         </div>
       </Acte>
@@ -118,12 +157,19 @@ export default function AccueilSites() {
           qu'on ne pourrait pas prouver. */}
       <section id="probleme" data-acte="probleme" className="relative py-16 md:py-32">
         <div className="cine-conteneur">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-end" data-revele>
+          {/* La scène que décrit le texte — quelqu'un cherche, le soir, sur son
+              téléphone — montrée plutôt que seulement dite. */}
+          <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-16 items-center" data-revele>
             <div>
               <Oeil texte={s.problemeOeil} />
               <h2 className="cine-h2 mt-6 whitespace-pre-line">{s.problemeTitre}</h2>
+              <p className="cine-intro mt-6">{s.problemeIntro}</p>
             </div>
-            <p className="cine-intro lg:pb-2">{s.problemeIntro}</p>
+            <Photo
+              nom="probleme" largeur={720} hauteur={900}
+              alt="Le soir, une main tient un téléphone dans un salon éclairé par une lampe"
+              tailles="(min-width: 1024px) 420px, 92vw"
+              className="block w-full max-w-[420px] mx-auto aspect-[4/5] max-h-[440px] lg:max-h-none object-cover rounded-[1.5rem] border border-[var(--filet-fort)] shadow-[var(--ombre-haute)]" />
           </div>
 
           <dl className="mt-16 grid sm:grid-cols-3 border-t border-[var(--filet-fort)]">
@@ -174,19 +220,65 @@ export default function AccueilSites() {
           <p className="cine-intro mt-6">{s.pourQuiIntro}</p>
         </div>
 
-        <ul className="mt-12 flex flex-wrap gap-3">
-          {s.metiers.map((m, i) => (
-            <li
-              key={m}
-              data-revele
-              data-retard={i * 0.04}
-              className="rounded-full border border-[var(--filet-fort)] px-5 py-2.5 text-[var(--gris-clair)]"
-            >
-              {m}
-            </li>
-          ))}
+        {/* Un coiffeur doit se reconnaître d'un coup d'œil : une photo par
+            métier. Ceux qui n'en ont pas restent en pastilles dessous. */}
+        <ul className="mt-12 grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+          {s.metiers
+            .map(m => ({ m, photo: PHOTOS_METIERS.find(([motif]) => motif.test(m)) }))
+            .filter(x => x.photo)
+            .map(({ m, photo: [, nom, alt] }, i) => (
+              <li
+                key={m}
+                data-revele
+                data-retard={i * 0.05}
+                className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--filet)]"
+              >
+                <Photo
+                  nom={nom} alt={alt} largeur={640} hauteur={800}
+                  tailles="(min-width: 1024px) 360px, 46vw"
+                  className="absolute inset-0 w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-[1.04]" />
+                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(180deg,transparent,rgb(5_7_10_/_0.85))]" />
+                <p className="absolute left-4 right-4 bottom-4 cine-titre text-lg md:text-xl text-white leading-tight">{m}</p>
+              </li>
+            ))}
         </ul>
+        {s.metiers.some(m => !PHOTOS_METIERS.some(([motif]) => motif.test(m))) && (
+          <ul className="mt-6 flex flex-wrap gap-3">
+            {s.metiers.filter(m => !PHOTOS_METIERS.some(([motif]) => motif.test(m))).map(m => (
+              <li key={m} className="rounded-full border border-[var(--filet-fort)] px-5 py-2.5 text-[var(--gris-clair)]">{m}</li>
+            ))}
+          </ul>
+        )}
       </Acte>
+
+      {/* ── Nos modèles ─────────────────────────────────────────────────────
+          Section claire : elle casse la nuit, et les couleurs des modèles y
+          ressortent. De vraies captures, présentées comme des modèles. */}
+      <section id="modeles" className="relative bg-[#F4F7F9] text-[#0B1220] py-16 md:py-28">
+        <div className="cine-conteneur">
+          <div data-revele className="grid lg:grid-cols-2 gap-6 items-end">
+            <div>
+              <p className="cine-oeil !text-[#5A6B7A]">{s.exemplesOeil}</p>
+              <span className="cine-filet mt-3 !bg-[#0F8F8F]" aria-hidden="true" />
+              <h2 className="cine-h2 mt-6 !text-[#0B1220] whitespace-pre-line">{s.exemplesTitre}</h2>
+            </div>
+            <p className="cine-intro !text-[#4A5A68] lg:pb-2">{s.exemplesTexte}</p>
+          </div>
+          <ul className="mt-14 grid gap-10 md:gap-6 md:grid-cols-3">
+            {MODELES.map((modele, i) => (
+              <li key={modele.nom} data-revele data-retard={i * 0.08}>
+                <FenetreSite nom={modele.nom} adresse={modele.adresse} alt={modele.alt} tailles="(min-width: 768px) 380px, 92vw" />
+                {s.exemples?.[i] && (
+                  <>
+                    <h3 className="mt-5 cine-titre text-xl text-[#0B1220]">{s.exemples[i].titre}</h3>
+                    <p className="mt-1.5 text-[#4A5A68] leading-relaxed">{s.exemples[i].texte}</p>
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* ── Les étapes ─────────────────────────────────────────────────── */}
       <Acte id="etapes">
