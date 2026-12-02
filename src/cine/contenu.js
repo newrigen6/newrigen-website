@@ -186,12 +186,11 @@ export const FR = {
     intro: 'Essayez le mois gratuit. Si cela n’est pas fait pour votre entreprise, résiliez votre abonnement sans aucun engagement.',
     // Le paquet mis en avant l'est par son usage, jamais par une popularité
     // qu'on ne peut pas prouver.
-    miseEnAvant: 'standard',
+    miseEnAvant: 'premium',
     etiquetteMiseEnAvant: 'Pour une équipe',
     packs: [
       { cle: 'solo',     nom: 'Solo',     pour: 'Vous travaillez seul',        detail: 'Devis, factures, comptabilité. Sans gestion d’employés.' },
-      { cle: 'standard', nom: 'Standard', pour: 'Jusqu’à 5 employés',          detail: 'Tout Solo, plus les heures, les chantiers et le rapport mensuel.' },
-      { cle: 'premium',  nom: 'Premium',  pour: 'Toutes les fonctions',        detail: 'Tout Standard, plus l’envoi postal des factures et le sur-mesure.' },
+      { cle: 'premium',  nom: 'Complet',  pour: 'Toutes les fonctions',        detail: 'Devis, factures, heures, chantiers et employés — 5 inclus.' },
     ],
     parMois: '/ mois',
     ctaPrincipal: 'Commencer l’essai',

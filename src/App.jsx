@@ -35,16 +35,6 @@ function PacksComparatif() {
       features: [1, 2, 3, 4, 5].map(n => t(`tarifs.solo.f${n}`)),
     },
     {
-      id: 'standard',
-      name: t('tarifs.standard.nom'),
-      desc: t('tarifs.standard.desc'),
-      priceMensuel: prix.standard_mensuel,
-      priceAnnuel: prix.standard_annuel,
-      extra: t('tarifs.standard.extra'),
-      highlight: false,
-      features: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => t(`tarifs.standard.f${n}`)),
-    },
-    {
       id: 'premium',
       name: t('tarifs.premium.nom'),
       desc: t('tarifs.premium.desc'),
@@ -52,7 +42,7 @@ function PacksComparatif() {
       priceAnnuel: prix.premium_annuel,
       extra: t('tarifs.premium.extra'),
       highlight: true,
-      features: [1, 2, 3, 4, 5, 6, 7].map(n => t(`tarifs.premium.f${n}`)),
+      features: Array.from({ length: 14 }, (_, i) => t(`tarifs.premium.f${i + 1}`)),
     },
   ]
 
@@ -60,13 +50,10 @@ function PacksComparatif() {
   // tant que Supabase n'a pas répondu, ou en cas d'échec)
   const livePacks = homePlans.map(p => {
     if (!liveModules) return p
-    if (p.id === 'standard') {
-      const features = liveModules.filter(m => m.tier === 'standard').map(m => m.label)
-      return features.length ? { ...p, features } : p
-    }
+    // Complet (clé 'premium') : tous les modules.
     if (p.id === 'premium') {
-      const premiumOnly = liveModules.filter(m => m.tier === 'premium').map(m => m.label)
-      return premiumOnly.length ? { ...p, features: [t('tarifs.premium.f1'), ...premiumOnly] } : p
+      const tous = liveModules.filter(m => m.tier === 'standard' || m.tier === 'premium').map(m => m.label)
+      return tous.length ? { ...p, features: tous } : p
     }
     return p
   })

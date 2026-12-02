@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-// Répartition Standard/Premium des modules, pilotée depuis newrigen-admin
+// Répartition des modules par palier, pilotée depuis newrigen-admin
 // (table module_tiers — même source que l'écran "Répartition modules").
 const SUPABASE_URL = 'https://ivrkzjpnxnggvxtjfyuy.supabase.co'
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2cmt6anBueG5nZ3Z4dGpmeXV5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgxNjI0NDcsImV4cCI6MjA5MzczODQ0N30.e-LuRTJh80kJ-n4vZqrk9iMk8rED_IImlcDHFP3imIY'
@@ -48,7 +48,7 @@ export function useModuleTiers() {
  * donc dans les autres langues on retombe sur le dictionnaire traduit. Solo
  * n'a pas de répartition par module : sa liste vit dans le dictionnaire.
  *
- * @param {string} cle        'solo' | 'standard' | 'premium'
+ * @param {string} cle        'solo' | 'premium' (Complet) — 'standard' n'est plus vendu
  * @param {object} o
  * @param {Array|null} o.modules   retour de `useModuleTiers()`, null si pas chargé
  * @param {string} o.langue        langue courante
@@ -69,13 +69,10 @@ export function fonctionsDuPack(cle, { modules, langue, traduire }) {
 
   if (!modules || langue !== 'fr' || cle === 'solo') return duDictionnaire()
 
-  if (cle === 'standard') {
-    const l = modules.filter(m => m.tier === 'standard').map(m => m.label)
-    return l.length ? l : duDictionnaire()
-  }
+  // Complet (clé 'premium') : tous les modules, quel que soit leur palier.
   if (cle === 'premium') {
-    const l = modules.filter(m => m.tier === 'premium').map(m => m.label)
-    return l.length ? ['Tout le Pack Standard', ...l] : duDictionnaire()
+    const l = modules.filter(m => m.tier === 'standard' || m.tier === 'premium').map(m => m.label)
+    return l.length ? l : duDictionnaire()
   }
   return duDictionnaire()
 }

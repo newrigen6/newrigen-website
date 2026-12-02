@@ -29,7 +29,7 @@ export const PAGES = [
   {
     chemin: '/tarifs',
     titre: 'Tarifs — logiciel de devis pour artisans — Newrigen',
-    description: 'Les packs Newrigen, prix affichés : Solo, Standard et Premium. Un mois offert, sans engagement, résiliable chaque mois.',
+    description: 'Les packs Newrigen, prix affichés : Solo et Complet. Un mois offert, sans engagement, résiliable chaque mois.',
     priorite: 0.8, frequence: 'monthly',
   },
 

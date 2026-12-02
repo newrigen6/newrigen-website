@@ -20,14 +20,15 @@ const TEAL = '#4DD9D9'
 // Le pack mis en avant. C'est celui que l'accueil met deja en avant
 // (`offre.miseEnAvant` dans contenu.js) : les deux pages doivent designer le
 // meme, sinon elles se contredisent a deux clics d'ecart.
-const PACK_EN_AVANT = 'standard'
+const PACK_EN_AVANT = 'premium'
 
 // Libellés dans le dictionnaire (tarifs.<id>.*) ; ici seuls l'identifiant et
 // les prix de repli. La liste des fonctions vient de `fonctionsDuPack`.
 const plans = [
+  // Depuis le 02.12.2026 : Solo et Complet. « Complet » garde l'identifiant
+  // technique 'premium' (base, Stripe, modules de l'application).
   { id: 'solo',     priceMensuel: 17.90, priceAnnuel: 179 },
-  { id: 'standard', priceMensuel: 49,   priceAnnuel: 539 },
-  { id: 'premium',  priceMensuel: 89,   priceAnnuel: 979 },
+  { id: 'premium',  priceMensuel: 49,    priceAnnuel: 539 },
 ]
 
 function CheckoutModal({ plan, interval, onClose }) {
@@ -38,14 +39,12 @@ function CheckoutModal({ plan, interval, onClose }) {
   const [error, setError] = useState(null)
 
   const { prix } = useSiteContent()
-  // Le pack Premium inclut les employés illimités : aucun siège supplémentaire
-  // n'est facturé (même règle que la fonction create-checkout).
+  // Complet : 5 employés inclus, puis 5.-/mois par employé (même règle que la
+  // fonction create-checkout).
   // Solo : une personne, toujours. Le champ est masque, mais l'etat pourrait
   // valoir davantage si l'on a change de pack en cours de route.
   const employesEnvoyes = plan.id === 'solo' ? 1 : employes
-  const extra = plan.id === 'premium' || plan.id === 'solo'
-    ? 0
-    : Math.max(0, employes - 5)
+  const extra = plan.id === 'solo' ? 0 : Math.max(0, employes - 5)
   const extraCoutMensuel = extra * (prix.employe_sup_mensuel ?? 5)
   const extraCoutAnnuel = extra * (prix.employe_sup_annuel ?? 60)
 
@@ -344,13 +343,12 @@ export default function Tarifs() {
             </div>
           </div>
 
-          {/* Les trois packs payants, en trois colonnes, celui du milieu mis en
-              avant par le poids — c'est ce que demande DESIGN.md, et c'est déjà
-              le pack que l'accueil met en avant. Le sur-mesure descend en
+          {/* Les deux packs payants côte à côte, Complet mis en avant par le
+              poids — c'est déjà le pack que l'accueil met en avant. Le sur-mesure descend en
               bandeau : il n'a pas de prix, et le loger dans une colonne de prix
               obligeait à écrire « Sur devis » en turquoise, où il entrait en
               concurrence avec les vrais montants. */}
-          <div className="grid md:grid-cols-3 gap-6 items-start">
+          <div className="grid md:grid-cols-2 gap-6 items-start max-w-4xl mx-auto w-full">
             {livePlans.map((plan, i) => {
               const enAvant = plan.id === PACK_EN_AVANT
               const prix = interval === 'annuel' ? plan.priceAnnuel : plan.priceMensuel

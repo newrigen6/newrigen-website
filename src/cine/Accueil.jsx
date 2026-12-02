@@ -119,7 +119,7 @@ export default function Accueil() {
   }, [niveau])
 
   // Les fonctions de chaque pack viennent de la même fonction que la page
-  // Tarifs : Standard et Premium suivent la répartition réelle des modules,
+  // Tarifs : Complet suit la répartition réelle des modules,
   // pilotée depuis l'admin. Cette page listait avant une version figée du
   // dictionnaire, qui avait fini par annoncer autre chose que la page Tarifs.
   const listerFonctions = (cle) =>
@@ -324,7 +324,7 @@ export default function Accueil() {
             <p className="cine-intro !text-[#4A5A68] lg:pb-2">{t.offre.intro}</p>
           </div>
 
-          <div className="mt-14 grid gap-5 md:grid-cols-3 items-stretch">
+          <div className="mt-14 grid gap-5 md:grid-cols-2 items-stretch max-w-4xl">
             {t.offre.packs.map(p => {
               const enAvant = p.cle === t.offre.miseEnAvant
               const fonctions = listerFonctions(p.cle)

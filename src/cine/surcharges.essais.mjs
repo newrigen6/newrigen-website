@@ -40,8 +40,8 @@ verifier('une clé inconnue ne crée pas de branche', !('inexistant' in piege.he
 verifier('une liste ne peut pas être remplacée par une phrase', Array.isArray(piege.probleme.points) && piege.probleme.points.length === 3)
 verifier('un indice hors limites ne crée pas d’élément', piege.probleme.points.length === 3)
 verifier('la clé technique d’un pack ne se réécrit pas', piege.offre.packs[0].cle === 'solo', piege.offre.packs[0].cle)
-const technique = contenuPourLangue('fr', { 'cine.offre.miseEnAvant': 'premium', 'cine.fonctions.liste.0.cle': 'x' })
-verifier('le pack mis en avant ne se réécrit pas', technique.offre.miseEnAvant === 'standard')
+const technique = contenuPourLangue('fr', { 'cine.offre.miseEnAvant': 'solo', 'cine.fonctions.liste.0.cle': 'x' })
+verifier('le pack mis en avant ne se réécrit pas', technique.offre.miseEnAvant === 'premium')
 verifier('la clé d’une fonction ne se réécrit pas', technique.fonctions.liste[0].cle === 'devis')
 
 console.log(echecs ? `\n${echecs} échec(s).` : '\nTous les essais passent.')

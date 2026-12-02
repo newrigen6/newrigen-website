@@ -14,10 +14,9 @@ const PRIX = {
   // Dix mois payés pour douze, le rapport déjà retenu entre mensuel et annuel
   // sur ce pack.
   solo_annuel: 179,
-  standard_mensuel: 49,
-  standard_annuel: 539,
-  premium_mensuel: 89,
-  premium_annuel: 979,
+  // Pack Complet (clé 'premium') depuis le 02.12.2026. Standard n'est plus vendu.
+  premium_mensuel: 49,
+  premium_annuel: 539,
   employe_sup_mensuel: 5,
   employe_sup_annuel: 60,
 }
